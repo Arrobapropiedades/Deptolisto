@@ -10,6 +10,7 @@ import GalleryBeforeAfter from '@/components/GalleryBeforeAfter';
 import SocialProofSection from '@/components/SocialProofSection';
 import BookingFormProgressive from '@/components/BookingFormProgressive';
 import GuaranteeSection from '@/components/GuaranteeSection';
+import FAQSection from '@/components/FAQSection';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'quote' | 'booking'>('quote');
@@ -350,6 +351,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* FAQ Section */}
+      <FAQSection />
 
       {/* Footer */}
       <footer className="bg-[#1B365D] text-white py-12">
