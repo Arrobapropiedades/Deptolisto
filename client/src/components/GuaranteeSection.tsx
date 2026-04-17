@@ -27,13 +27,13 @@ export default function GuaranteeSection() {
             },
             {
               icon: DollarSign,
-              title: 'Dinero de Vuelta',
-              desc: 'O reembolso 100%'
+              title: 'No pagues más',
+              desc: 'Premium 100%'
             },
             {
               icon: Shield,
               title: 'Protegido',
-              desc: 'Garantía de 30 días'
+              desc: 'Garantía de limpieza profunda'
             }
           ].map((item, i) => (
             <Card key={i} className="bg-white/10 border-white/20 p-6 text-center hover:bg-white/20 transition">
@@ -57,11 +57,11 @@ export default function GuaranteeSection() {
             </li>
             <li className="flex gap-4">
               <span className="font-bold text-[#FF671F] text-lg flex-shrink-0">3.</span>
-              <span>Si no estás 100% satisfecho, nos contactas dentro de 48h</span>
+              <span>Si no estás 100% satisfecho, nos contactas dentro de 24h</span>
             </li>
             <li className="flex gap-4">
               <span className="font-bold text-[#FF671F] text-lg flex-shrink-0">4.</span>
-              <span>Volvemos a limpiar gratis o devolvemos tu dinero</span>
+              <span>Volvemos a limpiar para corregirlo</span>
             </li>
           </ol>
         </div>
