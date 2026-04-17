@@ -43,39 +43,40 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
+  /* Paleta Confianza Ejecutiva para Depto Listo */
+  --primary: #1B365D; /* Azul Marino */
+  --primary-foreground: #FFFFFF; /* Blanco Puro */
+  --sidebar-primary: #1B365D;
+  --sidebar-primary-foreground: #FFFFFF;
+  --accent: #FF671F; /* Naranja Energético */
+  --accent-foreground: #FFFFFF;
+  --chart-1: #1B365D;
+  --chart-2: #A5ACAF;
+  --chart-3: #FF671F;
+  --chart-4: #1B365D;
+  --chart-5: #A5ACAF;
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --background: #FFFFFF; /* Blanco Puro */
+  --foreground: #1B365D; /* Azul Marino */
+  --card: #FFFFFF;
+  --card-foreground: #1B365D;
+  --popover: #FFFFFF;
+  --popover-foreground: #1B365D;
+  --secondary: #A5ACAF; /* Gris Plata */
+  --secondary-foreground: #1B365D;
+  --muted: #F5F5F5; /* Gris muy claro */
+  --muted-foreground: #A5ACAF;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E7EB; /* Gris claro */
+  --input: #F3F4F6; /* Gris muy claro */
+  --ring: #FF671F; /* Naranja para focus */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1B365D;
+  --sidebar-accent: #FF671F;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #E5E7EB;
+  --sidebar-ring: #FF671F;
 }
 
 .dark {
@@ -130,6 +131,12 @@
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled) {
     @apply cursor-pointer;
+  }
+}
+
+@layer base {
+  .font-poppins {
+    font-family: 'Poppins', sans-serif;
   }
 }
 
