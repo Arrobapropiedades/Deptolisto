@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ChevronDown, CheckCircle2, MapPin, Clock, Shield, Sparkles, Phone, Mail, MessageCircle } from 'lucide-react';
+import GalleryBeforeAfter from '@/components/GalleryBeforeAfter';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'quote' | 'booking'>('quote');
@@ -393,6 +394,39 @@ export default function Home() {
                 </form>
               </Card>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* Galería Antes y Después */}
+      <section id="galeria" className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <h3 className="text-3xl font-bold text-center text-[#1B365D] mb-4 font-poppins">Galería de Transformaciones</h3>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Mira cómo transformamos departamentos descuidados en espacios impecables y listos para vender o arrendar</p>
+          
+          <div className="max-w-4xl mx-auto">
+            <GalleryBeforeAfter
+              items={[
+                {
+                  before: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/antes-cocina-desordenada-SjbXw6hx7Zsy6CNroN2wSN.png',
+                  after: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/despues-cocina-impecable-iuKmmMSDjoysrzPChygTgi.webp',
+                  title: 'Cocina Transformada',
+                  description: 'De una cocina desordenada y manchada a un espacio impecable y reluciente, perfecto para presentar.'
+                },
+                {
+                  before: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/antes-sala-desordenada-QicKEziGESVJa4UZcjEkEs.png',
+                  after: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/despues-sala-luminosa-4wv8A5ipiUHfFyR4pFiELB.webp',
+                  title: 'Sala Luminosa',
+                  description: 'Una sala oscura y desatendida se convierte en un espacio acogedor, luminoso y moderno.'
+                },
+                {
+                  before: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/antes-bano-sucio-kr7DFjR7YTFUH6yHitKPVb.png',
+                  after: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/despues-bano-impecable-fYzLdyF6xpnGaKnkVSs28K.webp',
+                  title: 'Baño Impecable',
+                  description: 'Un baño descuidado y con moho se transforma en un espacio higiénico, fresco y profesional.'
+                }
+              ]}
+            />
           </div>
         </div>
       </section>
