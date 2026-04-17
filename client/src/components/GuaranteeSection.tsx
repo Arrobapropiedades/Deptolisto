@@ -10,7 +10,7 @@ export default function GuaranteeSection() {
             <Shield className="w-10 h-10 text-[#FF671F]" />
             <h2 className="text-3xl md:text-4xl font-bold font-poppins">Garantía 100% Satisfecho</h2>
           </div>
-          <p className="text-lg text-gray-200">Si no estás completamente satisfecho, te lo arreglamos gratis o devolvemos tu dinero</p>
+          <p className="text-lg text-gray-200">Si no estás completamente satisfecho, te lo arreglamos gratis.</p>
         </div>
 
         <div className="grid md:grid-cols-4 gap-6 mb-12">

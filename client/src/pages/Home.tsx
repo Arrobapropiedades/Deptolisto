@@ -73,7 +73,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 font-poppins">Tu departamento impecable y listo para su próximo capítulo</h2>
-            <p className="text-lg md:text-xl mb-8 text-gray-100">Especialistas en limpieza profunda para fin de arriendo y pre-venta. Recupera tu garantía y maximiza el valor de tu propiedad sin estrés.</p>
+            <p className="text-lg md:text-xl mb-8 text-gray-100">Especialistas en limpieza profunda para pre-venta y fin de arriendo. Maximiza el valor de tu propiedad y recupera tu garantía sin estrés.</p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="bg-[#FF671F] hover:bg-[#E55A0F] text-white py-8 px-8 text-lg font-bold animate-pulse-custom shadow-2xl hover:shadow-3xl transition-all">
                 🎯 Agendar Ahora - 20% Descuento
