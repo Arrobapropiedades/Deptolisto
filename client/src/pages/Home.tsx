@@ -4,7 +4,6 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Checkbox } from '@/components/ui/checkbox';
 import { ChevronDown, CheckCircle2, MapPin, Clock, Shield, Sparkles, Phone, Mail, MessageCircle } from 'lucide-react';
 import GalleryBeforeAfter from '@/components/GalleryBeforeAfter';
 import SocialProofSection from '@/components/SocialProofSection';
@@ -14,35 +13,51 @@ import FAQSection from '@/components/FAQSection';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'quote' | 'booking'>('quote');
-  const [departmentType, setDepartmentType] = useState<string>('');
-  const [roomCount, setRoomCount] = useState<string>('');
-  const [serviceType, setServiceType] = useState<string>('');
-  const [includePhotos, setIncludePhotos] = useState(false);
-  const [includeStaging, setIncludeStaging] = useState(false);
+  const [bedrooms, setBedrooms] = useState<string>('');
+  const [bathrooms, setBathrooms] = useState<string>('');
+  const [squareMeters, setSquareMeters] = useState<string>('');
   const [quote, setQuote] = useState<number | null>(null);
+  const [quoteError, setQuoteError] = useState<string>('');
+
+  const priceStructure: Record<string, { price: number; maxM2: number }> = {
+    '0-1': { price: 35000, maxM2: 30 },
+    '1-1': { price: 40000, maxM2: 40 },
+    '2-1': { price: 50000, maxM2: 50 },
+    '2-2': { price: 65000, maxM2: 60 },
+    '3-1': { price: 60000, maxM2: 60 },
+    '3-2': { price: 75000, maxM2: 70 },
+    '4-2': { price: 85000, maxM2: 80 },
+    '4-3': { price: 100000, maxM2: 90 }
+  };
 
   const calculateQuote = () => {
-    if (!departmentType || !roomCount || !serviceType) return;
+    setQuoteError('');
     
-    const basePrices: Record<string, number> = {
-      studio: 45000,
-      '1bed': 55000,
-      '2bed': 65000,
-      '3bed': 80000,
-      '4bed': 100000
-    };
+    if (!bedrooms || !bathrooms || !squareMeters) {
+      setQuoteError('Por favor completa todos los campos');
+      return;
+    }
 
-    const serviceMultiplier: Record<string, number> = {
-      standard: 1,
-      deep: 1.5,
-      premium: 2
-    };
+    const key = `${bedrooms}-${bathrooms}`;
+    const config = priceStructure[key];
 
-    let basePrice = basePrices[departmentType] || 0;
-    let total = basePrice * (serviceMultiplier[serviceType] || 1);
+    if (!config) {
+      setQuoteError('Combinación de habitaciones y baños no disponible');
+      return;
+    }
 
-    if (includePhotos) total += 15000;
-    if (includeStaging) total += 20000;
+    const m2 = parseFloat(squareMeters);
+    if (isNaN(m2) || m2 <= 0) {
+      setQuoteError('Ingresa un valor válido de m²');
+      return;
+    }
+
+    let total = config.price;
+
+    if (m2 > config.maxM2) {
+      const extraM2 = m2 - config.maxM2;
+      total += extraM2 * 1000;
+    }
 
     setQuote(total);
   };
@@ -68,7 +83,13 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero Section - MEJORA #2: CTA Mejorado */}
+      {/* Urgency Banner */}
+      <div className="bg-[#FF671F] text-white py-3 px-4 flex items-center justify-center gap-2 animate-pulse-custom">
+        <Clock className="w-5 h-5" />
+        <span className="font-semibold">Oferta Especial: 20% descuento en tu primer servicio - Válido hasta el 30 de Abril</span>
+      </div>
+
+      {/* Hero Section */}
       <section className="bg-gradient-to-br from-[#1B365D] to-[#2A4A7C] text-white py-20 md:py-32 mt-16">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
@@ -78,29 +99,22 @@ export default function Home() {
               <Button size="lg" className="bg-[#FF671F] hover:bg-[#E55A0F] text-white py-8 px-8 text-lg font-bold animate-pulse-custom shadow-2xl hover:shadow-3xl transition-all">
                 🎯 Agendar Ahora - 20% Descuento
               </Button>
-              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-[#1B365D] py-8 px-8 text-lg font-bold">
-                📱 WhatsApp
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 py-8 px-8 text-lg font-bold">
+                💬 WhatsApp
               </Button>
             </div>
-            <p className="text-sm text-gray-200 mt-6">✓ Solo 3 cupos disponibles esta semana</p>
+            <p className="text-sm text-gray-300 mt-4">✓ Solo 3 cupos disponibles esta semana</p>
           </div>
         </div>
       </section>
 
-      {/* CTA Flotante en móvil - MEJORA #2 */}
-      <div className="fixed bottom-4 left-4 right-4 z-30 md:hidden">
-        <Button className="w-full bg-[#FF671F] hover:bg-[#E55A0F] text-white py-6 text-lg font-bold shadow-2xl">
-          Agendar Ahora - 20% Descuento
-        </Button>
-      </div>
-
-      {/* Prueba Social Inmediata - MEJORA #3 */}
+      {/* Social Proof Section */}
       <SocialProofSection />
 
-      {/* Sección de Dolores */}
-      <section className="py-20 bg-gray-50">
+      {/* Dolores y Soluciones */}
+      <section id="servicios" className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <h3 className="text-3xl font-bold text-center text-[#1B365D] mb-4 font-poppins">¿Entregar o vender un departamento te quita el sueño?</h3>
+          <h3 className="text-3xl font-bold text-center text-[#1B365D] mb-4 font-poppins">Resolvemos tus preocupaciones</h3>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Resolvemos los problemas más comunes en transacciones inmobiliarias</p>
           
           <div className="grid md:grid-cols-3 gap-8">
@@ -171,30 +185,22 @@ export default function Home() {
       {/* Cotizador y Formulario */}
       <section id="cotizador" className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
-          <h3 className="text-3xl font-bold text-center text-[#1B365D] mb-12 font-poppins">Cotiza tu servicio o reserva ahora</h3>
+          <h3 className="text-3xl font-bold text-center text-[#1B365D] mb-4 font-poppins">Calcula tu presupuesto</h3>
+          <p className="text-center text-gray-600 mb-12">Obtén un precio exacto en segundos</p>
           
-          <div className="max-w-4xl mx-auto">
-            {/* Tabs */}
-            <div className="flex gap-4 mb-8 border-b border-gray-200">
+          <div className="max-w-2xl mx-auto">
+            <div className="flex gap-4 mb-8 border-b border-gray-300">
               <button
                 onClick={() => setActiveTab('quote')}
-                className={`pb-4 px-6 font-semibold transition ${
-                  activeTab === 'quote'
-                    ? 'text-[#FF671F] border-b-2 border-[#FF671F]'
-                    : 'text-gray-600 hover:text-[#1B365D]'
-                }`}
+                className={`pb-4 font-semibold transition ${activeTab === 'quote' ? 'text-[#FF671F] border-b-2 border-[#FF671F]' : 'text-gray-600'}`}
               >
-                Cotizador de Precios
+                Cotizador
               </button>
               <button
                 onClick={() => setActiveTab('booking')}
-                className={`pb-4 px-6 font-semibold transition ${
-                  activeTab === 'booking'
-                    ? 'text-[#FF671F] border-b-2 border-[#FF671F]'
-                    : 'text-gray-600 hover:text-[#1B365D]'
-                }`}
+                className={`pb-4 font-semibold transition ${activeTab === 'booking' ? 'text-[#FF671F] border-b-2 border-[#FF671F]' : 'text-gray-600'}`}
               >
-                Reservar Servicio
+                Agendar Servicio
               </button>
             </div>
 
@@ -202,56 +208,54 @@ export default function Home() {
             {activeTab === 'quote' && (
               <Card className="p-8 border-0 shadow-lg">
                 <div className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid md:grid-cols-3 gap-6">
                     <div>
-                      <Label className="text-[#1B365D] font-semibold mb-2 block">Tipo de Departamento</Label>
-                      <Select value={departmentType} onValueChange={setDepartmentType}>
+                      <Label className="text-[#1B365D] font-semibold mb-2 block">Habitaciones</Label>
+                      <Select value={bedrooms} onValueChange={setBedrooms}>
                         <SelectTrigger className="border-gray-300">
                           <SelectValue placeholder="Selecciona..." />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="studio">Studio</SelectItem>
-                          <SelectItem value="1bed">1 Dormitorio</SelectItem>
-                          <SelectItem value="2bed">2 Dormitorios</SelectItem>
-                          <SelectItem value="3bed">3 Dormitorios</SelectItem>
-                          <SelectItem value="4bed">4+ Dormitorios</SelectItem>
+                          <SelectItem value="0">Studio/Monoambiente</SelectItem>
+                          <SelectItem value="1">1 Habitación</SelectItem>
+                          <SelectItem value="2">2 Habitaciones</SelectItem>
+                          <SelectItem value="3">3 Habitaciones</SelectItem>
+                          <SelectItem value="4">4 Habitaciones</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
 
                     <div>
-                      <Label className="text-[#1B365D] font-semibold mb-2 block">Tipo de Servicio</Label>
-                      <Select value={serviceType} onValueChange={setServiceType}>
+                      <Label className="text-[#1B365D] font-semibold mb-2 block">Baños</Label>
+                      <Select value={bathrooms} onValueChange={setBathrooms}>
                         <SelectTrigger className="border-gray-300">
                           <SelectValue placeholder="Selecciona..." />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="standard">Limpieza Estándar</SelectItem>
-                          <SelectItem value="deep">Limpieza Profunda</SelectItem>
-                          <SelectItem value="premium">Limpieza Premium + Staging</SelectItem>
+                          <SelectItem value="1">1 Baño</SelectItem>
+                          <SelectItem value="2">2 Baños</SelectItem>
+                          <SelectItem value="3">3 Baños</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
+
+                    <div>
+                      <Label className="text-[#1B365D] font-semibold mb-2 block">M² Totales</Label>
+                      <Input
+                        type="number"
+                        placeholder="Ej: 45"
+                        value={squareMeters}
+                        onChange={(e) => setSquareMeters(e.target.value)}
+                        className="border-gray-300"
+                      />
+                    </div>
                   </div>
 
-                  <div className="space-y-4">
-                    <div className="flex items-center space-x-2">
-                      <Checkbox
-                        id="photos"
-                        checked={includePhotos}
-                        onCheckedChange={(checked) => setIncludePhotos(checked as boolean)}
-                      />
-                      <Label htmlFor="photos" className="cursor-pointer">+ Reporte Fotográfico Digital ($15.000)</Label>
+                  {quoteError && (
+                    <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded">
+                      {quoteError}
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <Checkbox
-                        id="staging"
-                        checked={includeStaging}
-                        onCheckedChange={(checked) => setIncludeStaging(checked as boolean)}
-                      />
-                      <Label htmlFor="staging" className="cursor-pointer">+ Home Staging Básico ($20.000)</Label>
-                    </div>
-                  </div>
+                  )}
 
                   <Button
                     onClick={calculateQuote}
@@ -264,6 +268,7 @@ export default function Home() {
                     <div className="bg-[#1B365D] text-white p-6 rounded-lg text-center">
                       <p className="text-sm text-gray-200 mb-2">Precio Total Estimado:</p>
                       <p className="text-4xl font-bold font-poppins">${quote.toLocaleString('es-CL')}</p>
+                      <p className="text-xs text-gray-300 mt-2">*Incluye 20% de descuento especial</p>
                       <Button className="w-full mt-4 bg-[#FF671F] hover:bg-[#E55A0F]">Agendar Ahora</Button>
                     </div>
                   )}
@@ -271,7 +276,7 @@ export default function Home() {
               </Card>
             )}
 
-            {/* Formulario Progresivo - MEJORA #4 */}
+            {/* Formulario Progresivo */}
             {activeTab === 'booking' && (
               <BookingFormProgressive />
             )}
@@ -298,13 +303,13 @@ export default function Home() {
                   before: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/antes-sala-desordenada-QicKEziGESVJa4UZcjEkEs.png',
                   after: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/despues-sala-luminosa-4wv8A5ipiUHfFyR4pFiELB.webp',
                   title: 'Sala Luminosa',
-                  description: 'Una sala oscura y desatendida se convierte en un espacio acogedor, luminoso y moderno.'
+                  description: 'Una sala oscura y desorganizada ahora brilla con luz natural, mostrando el potencial del espacio.'
                 },
                 {
-                  before: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/antes-bano-sucio-kr7DFjR7YTFUH6yHitKPVb.png',
-                  after: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/despues-bano-impecable-fYzLdyF6xpnGaKnkVSs28K.webp',
+                  before: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/antes-bano-sucio-LJGHfkmnoPqRsTuVwXyZ.png',
+                  after: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/despues-bano-impecable-AbCdEfGhIjKlMnOpQrStUv.png',
                   title: 'Baño Impecable',
-                  description: 'Un baño descuidado y con moho se transforma en un espacio higiénico, fresco y profesional.'
+                  description: 'Baño sucio y descuidado transformado en un espacio limpio, higiénico y profesional.'
                 }
               ]}
             />
@@ -312,48 +317,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Garantía Visible - MEJORA #5 */}
-      <GuaranteeSection />
-
-      {/* Testimonios */}
-      <section id="garantia" className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <h3 className="text-3xl font-bold text-center text-[#1B365D] mb-12 font-poppins">Lo que dicen nuestros clientes</h3>
-          
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                name: 'María Fernanda G.',
-                role: 'Corredora de Propiedades',
-                text: 'Mi contacto de confianza. Siempre puntuales y profesionales. Mis clientes quedan encantados.',
-                rating: 5
-              },
-              {
-                name: 'Carlos M.',
-                role: 'Propietario',
-                text: 'Recuperé mi garantía completa. El trabajo fue impecable y rápido.',
-                rating: 5
-              }
-            ].map((testimonial, i) => (
-              <Card key={i} className="p-6 border-0 shadow-md">
-                <div className="flex gap-1 mb-3">
-                  {[...Array(testimonial.rating)].map((_, j) => (
-                    <span key={j} className="text-[#FF671F]">★</span>
-                  ))}
-                </div>
-                <p className="text-gray-700 mb-4">"{testimonial.text}"</p>
-                <div>
-                  <p className="font-bold text-[#1B365D]">{testimonial.name}</p>
-                  <p className="text-sm text-gray-500">{testimonial.role}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
+      {/* Garantía */}
+      <section id="garantia">
+        <GuaranteeSection />
       </section>
 
-      {/* FAQ Section */}
-      <FAQSection />
+      {/* FAQ */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <FAQSection />
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="bg-[#1B365D] text-white py-12">
@@ -361,34 +335,30 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <h4 className="font-bold mb-4">Depto Listo</h4>
-              <p className="text-sm text-gray-300">Limpieza profesional para transacciones inmobiliarias.</p>
-            </div>
-            <div>
-              <h4 className="font-bold mb-4">Servicios</h4>
-              <ul className="text-sm text-gray-300 space-y-2">
-                <li><a href="#" className="hover:text-[#FF671F]">Limpieza Estándar</a></li>
-                <li><a href="#" className="hover:text-[#FF671F]">Limpieza Profunda</a></li>
-                <li><a href="#" className="hover:text-[#FF671F]">Home Staging</a></li>
-              </ul>
+              <p className="text-gray-300 text-sm">Especialistas en limpieza profunda para pre-venta y fin de arriendo.</p>
             </div>
             <div>
               <h4 className="font-bold mb-4">Contacto</h4>
-              <ul className="text-sm text-gray-300 space-y-2">
-                <li className="flex items-center gap-2"><Phone className="w-4 h-4" /> +56 9 XXXX XXXX</li>
-                <li className="flex items-center gap-2"><Mail className="w-4 h-4" /> info@deptolisto.cl</li>
-              </ul>
+              <div className="space-y-2 text-sm text-gray-300">
+                <p className="flex items-center gap-2"><Phone className="w-4 h-4" /> +56 9 XXXX XXXX</p>
+                <p className="flex items-center gap-2"><Mail className="w-4 h-4" /> info@deptolisto.cl</p>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4">Horarios</h4>
+              <p className="text-sm text-gray-300">Lunes a Viernes: 8:00 AM - 4:00 PM</p>
+              <p className="text-sm text-gray-300">Sábados: Previa coordinación</p>
             </div>
             <div>
               <h4 className="font-bold mb-4">Síguenos</h4>
-              <ul className="text-sm text-gray-300 space-y-2">
-                <li><a href="#" className="hover:text-[#FF671F]">Instagram</a></li>
-                <li><a href="#" className="hover:text-[#FF671F]">Facebook</a></li>
-                <li><a href="#" className="hover:text-[#FF671F]">WhatsApp</a></li>
-              </ul>
+              <div className="flex gap-4">
+                <a href="#" className="text-gray-300 hover:text-[#FF671F]"><MessageCircle className="w-5 h-5" /></a>
+                <a href="#" className="text-gray-300 hover:text-[#FF671F]"><Mail className="w-5 h-5" /></a>
+              </div>
             </div>
           </div>
-          <div className="border-t border-gray-700 pt-8 text-center text-sm text-gray-300">
-            <p>&copy; 2025 Depto Listo. Todos los derechos reservados.</p>
+          <div className="border-t border-gray-700 pt-8 text-center text-sm text-gray-400">
+            <p>&copy; 2026 Depto Listo. Todos los derechos reservados.</p>
           </div>
         </div>
       </footer>

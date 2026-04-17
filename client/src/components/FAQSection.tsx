@@ -119,10 +119,42 @@ export default function FAQSection() {
       category: 'General',
       question: '¿Puedo cancelar o reprogramar mi reserva?',
       answer: 'Sí. Cancelaciones con 48 horas de anticipación: reembolso completo. Entre 24-48 horas: 50% de reembolso. Menos de 24 horas: sin reembolso. Reprogramaciones son gratis si se hacen con al menos 48 horas de anticipación.'
+    },
+
+    {
+      category: 'Servicios',
+      question: '¿La limpieza incluye limpieza de alfombras?',
+      answer: 'No, la limpieza profunda estándar no incluye limpieza de alfombras. Esto es un servicio adicional especializado. Si tu departamento tiene alfombras y deseas que las limpiemos, contáctanos para un presupuesto separado. Ofrecemos limpieza profesional con máquinas de vapor de alta potencia.'
+    },
+    {
+      category: 'Servicios',
+      question: '¿Qué otros servicios adicionales ofrecen?',
+      answer: 'Además de la limpieza profunda, ofrecemos: (1) Limpieza de alfombras con vapor profesional, (2) Reporte fotográfico digital mejorado, (3) Home staging premium, (4) Desinfección antimicrobiana especializada, (5) Limpieza de vidrios exterior, (6) Tratamiento de moho y humedad. Cada uno tiene costo adicional.'
+    },
+    {
+      category: 'Servicios',
+      question: '¿Cuánto cuesta la limpieza de alfombras?',
+      answer: 'La limpieza de alfombras se cobra por metro cuadrado: $8.000 por m² con máquina de vapor profesional. Incluye desodorización y secado rápido. Para presupuestos exactos, necesitamos conocer el área total de alfombra. Mínimo $40.000 por servicio.'
+    },
+
+    {
+      category: 'Horarios',
+      question: '¿Cuál es tu horario de atención?',
+      answer: 'Nuestro horario de servicio es de 8:00 AM a 4:00 PM, de lunes a viernes. Sábados y domingos trabajamos con disponibilidad limitada. Festivos también, con costo adicional del 25%. Contáctanos con anticipación para confirmar disponibilidad fuera del horario regular.'
+    },
+    {
+      category: 'Horarios',
+      question: '¿Puedo agendar un servicio para hoy o mañana?',
+      answer: 'No. Requerimos un mínimo de 16 horas de antelación para agendar cualquier servicio. Esto nos permite preparar el equipo, coordinar al personal y garantizar calidad. Si tienes una urgencia extrema, contáctanos directamente por WhatsApp y evaluaremos opciones especiales con costo adicional.'
+    },
+    {
+      category: 'Horarios',
+      question: '¿Puedo agendar fuera del horario 8 AM - 4 PM?',
+      answer: 'Generalmente no. Nuestro horario estándar es 8:00 AM a 4:00 PM. Sin embargo, para casos especiales (mudanzas urgentes, transacciones inmobiliarias con plazos ajustados), podemos evaluar servicios fuera de horario con costo adicional del 50%. Contáctanos directamente para solicitar.'
     }
   ];
 
-  const categories = ['Garantía', 'Tiempo', 'Calidad', 'General'];
+  const categories = ['Garantía', 'Tiempo', 'Calidad', 'General', 'Servicios', 'Horarios'];
 
   return (
     <section className="py-20 bg-white">

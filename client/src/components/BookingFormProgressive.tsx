@@ -4,10 +4,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card } from '@/components/ui/card';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, AlertCircle } from 'lucide-react';
 
 export default function BookingFormProgressive() {
   const [step, setStep] = useState(1);
+  const [dateError, setDateError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -35,8 +36,39 @@ export default function BookingFormProgressive() {
     }
   };
 
+  const validateDateTime = (date: string, time: string) => {
+    setDateError('');
+    
+    if (!date || !time) {
+      setDateError('Por favor selecciona fecha y hora');
+      return false;
+    }
+
+    const selectedDateTime = new Date(`${date}T${time}`);
+    const now = new Date();
+    const minDateTime = new Date(now.getTime() + 16 * 60 * 60 * 1000);
+
+    if (selectedDateTime < minDateTime) {
+      setDateError('Debes agendar con al menos 16 horas de antelación');
+      return false;
+    }
+
+    const hour = selectedDateTime.getHours();
+    if (hour < 8 || hour >= 16) {
+      setDateError('Nuestro horario de atención es de 8:00 AM a 4:00 PM');
+      return false;
+    }
+
+    return true;
+  };
+
   const handleStep2Submit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!validateDateTime(formData.date, formData.time)) {
+      return;
+    }
+
     console.log('Formulario completado:', formData);
     alert('¡Gracias! Nos contactaremos pronto para confirmar tu reserva.');
     // Reset form
@@ -51,6 +83,12 @@ export default function BookingFormProgressive() {
       notes: ''
     });
     setStep(1);
+  };
+
+  const getMinDate = () => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return tomorrow.toISOString().split('T')[0];
   };
 
   return (
@@ -151,22 +189,42 @@ export default function BookingFormProgressive() {
                 name="date"
                 type="date"
                 value={formData.date}
-                onChange={handleChange}
+                onChange={(e) => {
+                  handleChange(e);
+                  setDateError('');
+                }}
+                min={getMinDate()}
                 required
                 className="border-gray-300 py-3"
               />
             </div>
             <div>
-              <Label className="text-[#1B365D] font-semibold mb-2 block">Hora Preferida *</Label>
+              <Label className="text-[#1B365D] font-semibold mb-2 block">Hora Preferida (8 AM - 4 PM) *</Label>
               <Input
                 name="time"
                 type="time"
                 value={formData.time}
-                onChange={handleChange}
+                onChange={(e) => {
+                  handleChange(e);
+                  setDateError('');
+                }}
+                min="08:00"
+                max="16:00"
                 required
                 className="border-gray-300 py-3"
               />
             </div>
+          </div>
+
+          {dateError && (
+            <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex gap-3">
+              <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+              <p className="text-red-700 text-sm">{dateError}</p>
+            </div>
+          )}
+
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <p className="text-sm text-blue-700">⏰ <strong>Importante:</strong> Debes agendar con al menos 16 horas de antelación. Nuestro horario es de 8:00 AM a 4:00 PM.</p>
           </div>
 
           <div>
