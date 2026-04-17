@@ -7,6 +7,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { ChevronDown, CheckCircle2, MapPin, Clock, Shield, Sparkles, Phone, Mail, MessageCircle } from 'lucide-react';
 import GalleryBeforeAfter from '@/components/GalleryBeforeAfter';
+import SocialProofSection from '@/components/SocialProofSection';
+import BookingFormProgressive from '@/components/BookingFormProgressive';
+import GuaranteeSection from '@/components/GuaranteeSection';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'quote' | 'booking'>('quote');
@@ -16,17 +19,6 @@ export default function Home() {
   const [includePhotos, setIncludePhotos] = useState(false);
   const [includeStaging, setIncludeStaging] = useState(false);
   const [quote, setQuote] = useState<number | null>(null);
-  
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    address: '',
-    date: '',
-    time: '',
-    clientType: '',
-    notes: ''
-  });
 
   const calculateQuote = () => {
     if (!departmentType || !roomCount || !serviceType) return;
@@ -54,32 +46,10 @@ export default function Home() {
     setQuote(total);
   };
 
-  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Aquí se enviaría el formulario a un backend
-    console.log('Formulario enviado:', formData);
-    alert('¡Gracias! Nos contactaremos pronto para confirmar tu reserva.');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      address: '',
-      date: '',
-      time: '',
-      clientType: '',
-      notes: ''
-    });
-  };
-
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+      <header className="sticky top-16 z-50 bg-white border-b border-gray-200 shadow-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-10 h-10 bg-[#1B365D] rounded-lg flex items-center justify-center">
@@ -97,20 +67,34 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#1B365D] to-[#2A4A7C] text-white py-20 md:py-32">
+      {/* Hero Section - MEJORA #2: CTA Mejorado */}
+      <section className="bg-gradient-to-br from-[#1B365D] to-[#2A4A7C] text-white py-20 md:py-32 mt-16">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 font-poppins">Tu departamento impecable y listo para su próximo capítulo</h2>
             <p className="text-lg md:text-xl mb-8 text-gray-100">Especialistas en limpieza profunda para fin de arriendo y pre-venta. Recupera tu garantía y maximiza el valor de tu propiedad sin estrés.</p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-[#FF671F] hover:bg-[#E55A0F] text-white">Agendar Limpieza Hoy</Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-[#1B365D]">Ver Precios</Button>
+              <Button size="lg" className="bg-[#FF671F] hover:bg-[#E55A0F] text-white py-8 px-8 text-lg font-bold animate-pulse-custom shadow-2xl hover:shadow-3xl transition-all">
+                🎯 Agendar Ahora - 20% Descuento
+              </Button>
+              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-[#1B365D] py-8 px-8 text-lg font-bold">
+                📱 WhatsApp
+              </Button>
             </div>
-            <p className="text-sm text-gray-200 mt-6">✓ Confianza de +50 corredores de propiedades</p>
+            <p className="text-sm text-gray-200 mt-6">✓ Solo 3 cupos disponibles esta semana</p>
           </div>
         </div>
       </section>
+
+      {/* CTA Flotante en móvil - MEJORA #2 */}
+      <div className="fixed bottom-4 left-4 right-4 z-30 md:hidden">
+        <Button className="w-full bg-[#FF671F] hover:bg-[#E55A0F] text-white py-6 text-lg font-bold shadow-2xl">
+          Agendar Ahora - 20% Descuento
+        </Button>
+      </div>
+
+      {/* Prueba Social Inmediata - MEJORA #3 */}
+      <SocialProofSection />
 
       {/* Sección de Dolores */}
       <section className="py-20 bg-gray-50">
@@ -243,156 +227,52 @@ export default function Home() {
                         <SelectContent>
                           <SelectItem value="standard">Limpieza Estándar</SelectItem>
                           <SelectItem value="deep">Limpieza Profunda</SelectItem>
-                          <SelectItem value="premium">Limpieza Premium</SelectItem>
+                          <SelectItem value="premium">Limpieza Premium + Staging</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                   </div>
 
-                  <div className="space-y-3">
-                    <label className="flex items-center gap-3 cursor-pointer">
-                      <Checkbox checked={includePhotos} onCheckedChange={(checked) => setIncludePhotos(checked === true)} />
-                      <span className="text-gray-700">+ Reporte Fotográfico Digital ($15.000)</span>
-                    </label>
-                    <label className="flex items-center gap-3 cursor-pointer">
-                      <Checkbox checked={includeStaging} onCheckedChange={(checked) => setIncludeStaging(checked === true)} />
-                      <span className="text-gray-700">+ Home Staging Básico ($20.000)</span>
-                    </label>
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="photos"
+                        checked={includePhotos}
+                        onCheckedChange={(checked) => setIncludePhotos(checked as boolean)}
+                      />
+                      <Label htmlFor="photos" className="cursor-pointer">+ Reporte Fotográfico Digital ($15.000)</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="staging"
+                        checked={includeStaging}
+                        onCheckedChange={(checked) => setIncludeStaging(checked as boolean)}
+                      />
+                      <Label htmlFor="staging" className="cursor-pointer">+ Home Staging Básico ($20.000)</Label>
+                    </div>
                   </div>
 
                   <Button
                     onClick={calculateQuote}
-                    className="w-full bg-[#FF671F] hover:bg-[#E55A0F] text-white py-6 text-lg"
+                    className="w-full bg-[#FF671F] hover:bg-[#E55A0F] text-white py-6 text-lg font-bold"
                   >
                     Calcular Precio
                   </Button>
 
                   {quote && (
                     <div className="bg-[#1B365D] text-white p-6 rounded-lg text-center">
-                      <p className="text-gray-200 mb-2">Precio estimado:</p>
+                      <p className="text-sm text-gray-200 mb-2">Precio Total Estimado:</p>
                       <p className="text-4xl font-bold font-poppins">${quote.toLocaleString('es-CL')}</p>
-                      <p className="text-sm text-gray-300 mt-3">*Precio sin IVA. Válido por 7 días</p>
+                      <Button className="w-full mt-4 bg-[#FF671F] hover:bg-[#E55A0F]">Agendar Ahora</Button>
                     </div>
                   )}
                 </div>
               </Card>
             )}
 
-            {/* Formulario de Reserva */}
+            {/* Formulario Progresivo - MEJORA #4 */}
             {activeTab === 'booking' && (
-              <Card className="p-8 border-0 shadow-lg">
-                <form onSubmit={handleFormSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <Label className="text-[#1B365D] font-semibold mb-2 block">Nombre Completo *</Label>
-                      <Input
-                        name="name"
-                        value={formData.name}
-                        onChange={handleFormChange}
-                        placeholder="Tu nombre"
-                        required
-                        className="border-gray-300"
-                      />
-                    </div>
-                    <div>
-                      <Label className="text-[#1B365D] font-semibold mb-2 block">Email *</Label>
-                      <Input
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleFormChange}
-                        placeholder="tu@email.com"
-                        required
-                        className="border-gray-300"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <Label className="text-[#1B365D] font-semibold mb-2 block">Teléfono *</Label>
-                      <Input
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleFormChange}
-                        placeholder="+56 9 XXXX XXXX"
-                        required
-                        className="border-gray-300"
-                      />
-                    </div>
-                    <div>
-                      <Label className="text-[#1B365D] font-semibold mb-2 block">Tipo de Cliente *</Label>
-                      <Select value={formData.clientType} onValueChange={(value) => setFormData({...formData, clientType: value})}>
-                        <SelectTrigger className="border-gray-300">
-                          <SelectValue placeholder="Selecciona..." />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="owner">Propietario</SelectItem>
-                          <SelectItem value="broker">Corredor de Propiedades</SelectItem>
-                          <SelectItem value="tenant">Arrendatario</SelectItem>
-                          <SelectItem value="admin">Administrador</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <Label className="text-[#1B365D] font-semibold mb-2 block">Dirección del Departamento *</Label>
-                    <Input
-                      name="address"
-                      value={formData.address}
-                      onChange={handleFormChange}
-                      placeholder="Calle, número, comuna"
-                      required
-                      className="border-gray-300"
-                    />
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <Label className="text-[#1B365D] font-semibold mb-2 block">Fecha Deseada *</Label>
-                      <Input
-                        name="date"
-                        type="date"
-                        value={formData.date}
-                        onChange={handleFormChange}
-                        required
-                        className="border-gray-300"
-                      />
-                    </div>
-                    <div>
-                      <Label className="text-[#1B365D] font-semibold mb-2 block">Hora Preferida *</Label>
-                      <Input
-                        name="time"
-                        type="time"
-                        value={formData.time}
-                        onChange={handleFormChange}
-                        required
-                        className="border-gray-300"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <Label className="text-[#1B365D] font-semibold mb-2 block">Notas Adicionales</Label>
-                    <textarea
-                      name="notes"
-                      value={formData.notes}
-                      onChange={handleFormChange}
-                      placeholder="Cuéntanos más sobre tu necesidad..."
-                      className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
-                      rows={4}
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    className="w-full bg-[#FF671F] hover:bg-[#E55A0F] text-white py-6 text-lg"
-                  >
-                    Confirmar Reserva
-                  </Button>
-                </form>
-              </Card>
+              <BookingFormProgressive />
             )}
           </div>
         </div>
@@ -431,6 +311,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Garantía Visible - MEJORA #5 */}
+      <GuaranteeSection />
+
       {/* Testimonios */}
       <section id="garantia" className="py-20 bg-white">
         <div className="container mx-auto px-4">
@@ -439,20 +322,29 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {[
               {
-                quote: 'Depto Listo es mi contacto de confianza. Siempre puntuales y el reporte fotográfico me ahorra horas de inspección.',
-                author: 'María Fernanda G.',
-                role: 'Corredora de Propiedades'
+                name: 'María Fernanda G.',
+                role: 'Corredora de Propiedades',
+                text: 'Mi contacto de confianza. Siempre puntuales y profesionales. Mis clientes quedan encantados.',
+                rating: 5
               },
               {
-                quote: 'Recuperé mi garantía completa. El servicio fue impecable y muy profesional. ¡Recomendado!',
-                author: 'Carlos M.',
-                role: 'Arrendatario'
+                name: 'Carlos M.',
+                role: 'Propietario',
+                text: 'Recuperé mi garantía completa. El trabajo fue impecable y rápido.',
+                rating: 5
               }
-            ].map((item, i) => (
-              <Card key={i} className="p-8 border-0 shadow-md">
-                <p className="text-gray-700 mb-4 italic">"{item.quote}"</p>
-                <p className="font-bold text-[#1B365D]">{item.author}</p>
-                <p className="text-sm text-[#FF671F]">{item.role}</p>
+            ].map((testimonial, i) => (
+              <Card key={i} className="p-6 border-0 shadow-md">
+                <div className="flex gap-1 mb-3">
+                  {[...Array(testimonial.rating)].map((_, j) => (
+                    <span key={j} className="text-[#FF671F]">★</span>
+                  ))}
+                </div>
+                <p className="text-gray-700 mb-4">"{testimonial.text}"</p>
+                <div>
+                  <p className="font-bold text-[#1B365D]">{testimonial.name}</p>
+                  <p className="text-sm text-gray-500">{testimonial.role}</p>
+                </div>
               </Card>
             ))}
           </div>
@@ -462,31 +354,37 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-[#1B365D] text-white py-12">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h4 className="font-bold mb-4 font-poppins">Depto Listo</h4>
-              <p className="text-gray-300 text-sm">Limpieza profesional para el sector inmobiliario.</p>
+              <h4 className="font-bold mb-4">Depto Listo</h4>
+              <p className="text-sm text-gray-300">Limpieza profesional para transacciones inmobiliarias.</p>
             </div>
             <div>
-              <h4 className="font-bold mb-4 font-poppins">Contacto</h4>
-              <div className="space-y-2 text-sm">
-                <p className="flex items-center gap-2"><Phone className="w-4 h-4" /> +56 9 XXXX XXXX</p>
-                <p className="flex items-center gap-2"><Mail className="w-4 h-4" /> info@deptolisto.cl</p>
-                <p className="flex items-center gap-2"><MessageCircle className="w-4 h-4" /> WhatsApp</p>
-              </div>
+              <h4 className="font-bold mb-4">Servicios</h4>
+              <ul className="text-sm text-gray-300 space-y-2">
+                <li><a href="#" className="hover:text-[#FF671F]">Limpieza Estándar</a></li>
+                <li><a href="#" className="hover:text-[#FF671F]">Limpieza Profunda</a></li>
+                <li><a href="#" className="hover:text-[#FF671F]">Home Staging</a></li>
+              </ul>
             </div>
             <div>
-              <h4 className="font-bold mb-4 font-poppins">Síguenos</h4>
-              <div className="flex gap-4">
-                <a href="#" className="hover:text-[#FF671F] transition">Instagram</a>
-                <a href="#" className="hover:text-[#FF671F] transition">LinkedIn</a>
-                <a href="#" className="hover:text-[#FF671F] transition">Facebook</a>
-              </div>
+              <h4 className="font-bold mb-4">Contacto</h4>
+              <ul className="text-sm text-gray-300 space-y-2">
+                <li className="flex items-center gap-2"><Phone className="w-4 h-4" /> +56 9 XXXX XXXX</li>
+                <li className="flex items-center gap-2"><Mail className="w-4 h-4" /> info@deptolisto.cl</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4">Síguenos</h4>
+              <ul className="text-sm text-gray-300 space-y-2">
+                <li><a href="#" className="hover:text-[#FF671F]">Instagram</a></li>
+                <li><a href="#" className="hover:text-[#FF671F]">Facebook</a></li>
+                <li><a href="#" className="hover:text-[#FF671F]">WhatsApp</a></li>
+              </ul>
             </div>
           </div>
           <div className="border-t border-gray-700 pt-8 text-center text-sm text-gray-300">
-            <p>© 2026 Depto Listo. Todos los derechos reservados.</p>
-            <p className="mt-2">Dejamos tu depto <span className="text-[#FF671F] font-bold">listo</span>, tú solo entrega las llaves.</p>
+            <p>&copy; 2025 Depto Listo. Todos los derechos reservados.</p>
           </div>
         </div>
       </footer>
