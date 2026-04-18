@@ -5,6 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card } from '@/components/ui/card';
 import { ChevronRight, AlertCircle } from 'lucide-react';
+import DateTimeSelector from './DateTimeSelector';
 
 export default function BookingFormProgressive() {
   const [step, setStep] = useState(1);
@@ -85,11 +86,7 @@ export default function BookingFormProgressive() {
     setStep(1);
   };
 
-  const getMinDate = () => {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split('T')[0];
-  };
+
 
   return (
     <Card className="p-8 border-0 shadow-lg">
@@ -182,38 +179,16 @@ export default function BookingFormProgressive() {
             />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-4">
-            <div>
-              <Label className="text-[#1B365D] font-semibold mb-2 block">Fecha Deseada *</Label>
-              <Input
-                name="date"
-                type="date"
-                value={formData.date}
-                onChange={(e) => {
-                  handleChange(e);
-                  setDateError('');
-                }}
-                min={getMinDate()}
-                required
-                className="border-gray-300 py-3"
-              />
-            </div>
-            <div>
-              <Label className="text-[#1B365D] font-semibold mb-2 block">Hora Preferida (8 AM - 4 PM) *</Label>
-              <Input
-                name="time"
-                type="time"
-                value={formData.time}
-                onChange={(e) => {
-                  handleChange(e);
-                  setDateError('');
-                }}
-                min="08:00"
-                max="16:00"
-                required
-                className="border-gray-300 py-3"
-              />
-            </div>
+          <div>
+            <Label className="text-[#1B365D] font-semibold mb-4 block">Selecciona Fecha y Hora *</Label>
+            <DateTimeSelector
+              onDateTimeSelect={(date, time) => {
+                setFormData(prev => ({ ...prev, date, time }));
+                setDateError('');
+              }}
+              selectedDate={formData.date}
+              selectedTime={formData.time}
+            />
           </div>
 
           {dateError && (
