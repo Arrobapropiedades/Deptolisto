@@ -182,6 +182,55 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Sección de Proceso */}
+      <section id="como-funciona" className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <h3 className="text-3xl font-bold text-center text-[#1B365D] mb-4 font-poppins">Nuestro Proceso en 5 Pasos</h3>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Un método probado que garantiza resultados impecables</p>
+          
+          <div className="grid md:grid-cols-5 gap-4 max-w-6xl mx-auto">
+            {[
+              {
+                img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/proceso-inspeccion-disFpPrh2J4azpuvJeQLM8.webp',
+                title: 'Inspección Inicial',
+                desc: 'Evaluamos el estado del departamento'
+              },
+              {
+                img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/proceso-limpieza-cocina-icjFPr4nTypvTyRkgpUfej.webp',
+                title: 'Limpieza de Cocina',
+                desc: 'Desinfección profunda de electrodomésticos'
+              },
+              {
+                img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/proceso-limpieza-bano-WQpHZEwJ5KsRJtRV38TFJc.webp',
+                title: 'Limpieza de Baño',
+                desc: 'Sanitización completa de fixtures'
+              },
+              {
+                img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/proceso-limpieza-pisos-ZzzDZZ6MvKoWNGCDmUXzfM.webp',
+                title: 'Limpieza General',
+                desc: 'Pisos, muebles y espacios comunes'
+              },
+              {
+                img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663566457597/HRKdy6jm48kMWUwbAEnvcS/proceso-inspeccion-final-3yGe7SsGStm4UzabLXMjPT.webp',
+                title: 'Inspección Final',
+                desc: 'Verificación de calidad impecable'
+              }
+            ].map((step, i) => (
+              <div key={i} className="flex flex-col items-center">
+                <div className="w-full mb-4 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition">
+                  <img src={step.img} alt={step.title} className="w-full h-32 object-cover" />
+                </div>
+                <div className="text-center">
+                  <div className="w-8 h-8 bg-[#FF671F] text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold">{i + 1}</div>
+                  <h4 className="font-bold text-[#1B365D] mb-1 text-sm font-poppins">{step.title}</h4>
+                  <p className="text-gray-600 text-xs">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Cotizador y Formulario */}
       <section id="cotizador" className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
