@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ChevronDown, CheckCircle2, MapPin, Clock, Shield, Sparkles, Phone, Mail, MessageCircle } from 'lucide-react';
 import GalleryBeforeAfter from '@/components/GalleryBeforeAfter';
-import SocialProofSection from '@/components/SocialProofSection';
+
 import BookingFormProgressive from '@/components/BookingFormProgressive';
 import GuaranteeSection from '@/components/GuaranteeSection';
 import FAQSection from '@/components/FAQSection';
@@ -107,9 +107,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Social Proof Section */}
-      <SocialProofSection />
 
       {/* Dolores y Soluciones */}
       <section id="servicios" className="py-20 bg-white">
@@ -318,7 +315,7 @@ export default function Home() {
                       <p className="text-sm text-gray-200 mb-2">Precio Total Estimado:</p>
                       <p className="text-4xl font-bold font-poppins">${quote.toLocaleString('es-CL')}</p>
                       <p className="text-xs text-gray-300 mt-2">*Incluye 20% de descuento especial</p>
-                      <Button className="w-full mt-4 bg-[#FF671F] hover:bg-[#E55A0F]">Agendar Ahora</Button>
+                      <Button onClick={() => setActiveTab('booking')} className="w-full mt-4 bg-[#FF671F] hover:bg-[#E55A0F]">Agendar Ahora</Button>
                     </div>
                   )}
                 </div>
