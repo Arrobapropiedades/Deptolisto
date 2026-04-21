@@ -70,10 +70,10 @@ export default function GalleryBeforeAfter({ items }: GalleryBeforeAfterProps) {
 
           {/* Línea visual del slider */}
           <div
-            className="absolute top-0 bottom-0 w-1 bg-[#FF671F] z-20 pointer-events-none"
+            className="absolute top-0 bottom-0 w-1 bg-[#1B365D] z-20 pointer-events-none"
             style={{ left: `${sliderPosition}%` }}
           >
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#FF671F] rounded-full p-3 shadow-lg">
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#1B365D] rounded-full p-3 shadow-lg">
               <div className="flex gap-1">
                 <ChevronLeft className="w-5 h-5 text-white" />
                 <ChevronRight className="w-5 h-5 text-white" />
@@ -85,7 +85,7 @@ export default function GalleryBeforeAfter({ items }: GalleryBeforeAfterProps) {
           <div className="absolute top-4 left-4 bg-black/50 text-white px-3 py-1 rounded text-sm font-semibold">
             ANTES
           </div>
-          <div className="absolute top-4 right-4 bg-[#FF671F] text-white px-3 py-1 rounded text-sm font-semibold">
+          <div className="absolute top-4 right-4 bg-[#1B365D] text-white px-3 py-1 rounded text-sm font-semibold">
             DESPUÉS
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function GalleryBeforeAfter({ items }: GalleryBeforeAfterProps) {
         <div className="flex items-center justify-center gap-4">
           <button
             onClick={goToPrevious}
-            className="p-2 rounded-full bg-[#1B365D] text-white hover:bg-[#FF671F] transition"
+            className="p-2 rounded-full bg-[#1B365D] text-white hover:bg-[#2A4A7C] transition"
             aria-label="Anterior"
           >
             <ChevronLeft className="w-6 h-6" />
@@ -116,7 +116,7 @@ export default function GalleryBeforeAfter({ items }: GalleryBeforeAfterProps) {
                   setSliderPosition(50);
                 }}
                 className={`w-2 h-2 rounded-full transition ${
-                  index === currentIndex ? 'bg-[#FF671F] w-8' : 'bg-gray-300'
+                  index === currentIndex ? 'bg-[#1B365D] w-8' : 'bg-gray-300'
                 }`}
                 aria-label={`Ir a galería ${index + 1}`}
               />
@@ -125,7 +125,7 @@ export default function GalleryBeforeAfter({ items }: GalleryBeforeAfterProps) {
 
           <button
             onClick={goToNext}
-            className="p-2 rounded-full bg-[#1B365D] text-white hover:bg-[#FF671F] transition"
+            className="p-2 rounded-full bg-[#1B365D] text-white hover:bg-[#2A4A7C] transition"
             aria-label="Siguiente"
           >
             <ChevronRight className="w-6 h-6" />

@@ -74,10 +74,10 @@ export default function Home() {
             <h1 className="text-2xl font-bold text-[#1B365D]">Depto Listo</h1>
           </div>
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#servicios" className="text-[#1B365D] hover:text-[#FF671F] transition">Servicios</a>
-            <a href="#como-funciona" className="text-[#1B365D] hover:text-[#FF671F] transition">Cómo Funciona</a>
-            <a href="#garantia" className="text-[#1B365D] hover:text-[#FF671F] transition">Garantía</a>
-            <a href="#cotizador" className="text-[#1B365D] hover:text-[#FF671F] transition">Cotizador</a>
+            <a href="#servicios" className="text-[#1B365D] hover:text-[#1B365D] transition opacity-70 hover:opacity-100">Servicios</a>
+            <a href="#como-funciona" className="text-[#1B365D] hover:text-[#1B365D] transition opacity-70 hover:opacity-100">Cómo Funciona</a>
+            <a href="#garantia" className="text-[#1B365D] hover:text-[#1B365D] transition opacity-70 hover:opacity-100">Garantía</a>
+            <a href="#cotizador" className="text-[#1B365D] hover:text-[#1B365D] transition opacity-70 hover:opacity-100">Cotizador</a>
           </nav>
           <Button className="bg-[#FF671F] hover:bg-[#E55A0F] text-white">Contactar</Button>
         </div>
@@ -133,7 +133,7 @@ export default function Home() {
               }
             ].map((item, i) => (
               <Card key={i} className="p-8 border-0 shadow-md hover:shadow-lg transition">
-                <item.icon className="w-12 h-12 text-[#FF671F] mb-4" />
+                <item.icon className="w-12 h-12 text-[#1B365D] mb-4" />
                 <h4 className="text-xl font-bold text-[#1B365D] mb-3 font-poppins">{item.title}</h4>
                 <p className="text-gray-600">{item.desc}</p>
               </Card>
@@ -168,7 +168,7 @@ export default function Home() {
               }
             ].map((item, i) => (
               <div key={i} className="flex gap-4">
-                <CheckCircle2 className="w-6 h-6 text-[#FF671F] flex-shrink-0 mt-1" />
+                <CheckCircle2 className="w-6 h-6 text-[#1B365D] flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-bold text-[#1B365D] mb-2 font-poppins">{item.title}</h4>
                   <p className="text-gray-600 text-sm">{item.desc}</p>
@@ -218,7 +218,7 @@ export default function Home() {
                   <img src={step.img} alt={step.title} className="w-full h-32 object-cover" />
                 </div>
                 <div className="text-center">
-                  <div className="w-8 h-8 bg-[#FF671F] text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold">{i + 1}</div>
+                  <div className="w-8 h-8 bg-[#1B365D] text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold">{i + 1}</div>
                   <h4 className="font-bold text-[#1B365D] mb-1 text-sm font-poppins">{step.title}</h4>
                   <p className="text-gray-600 text-xs">{step.desc}</p>
                 </div>
@@ -238,13 +238,13 @@ export default function Home() {
             <div className="flex gap-4 mb-8 border-b border-gray-300">
               <button
                 onClick={() => setActiveTab('quote')}
-                className={`pb-4 font-semibold transition ${activeTab === 'quote' ? 'text-[#FF671F] border-b-2 border-[#FF671F]' : 'text-gray-600'}`}
+                className={`pb-4 font-semibold transition ${activeTab === 'quote' ? 'text-[#1B365D] border-b-2 border-[#1B365D]' : 'text-gray-600'}`}
               >
                 Cotizador
               </button>
               <button
                 onClick={() => setActiveTab('booking')}
-                className={`pb-4 font-semibold transition ${activeTab === 'booking' ? 'text-[#FF671F] border-b-2 border-[#FF671F]' : 'text-gray-600'}`}
+                className={`pb-4 font-semibold transition ${activeTab === 'booking' ? 'text-[#1B365D] border-b-2 border-[#1B365D]' : 'text-gray-600'}`}
               >
                 Agendar Servicio
               </button>
@@ -398,8 +398,8 @@ export default function Home() {
             <div>
               <h4 className="font-bold mb-4">Síguenos</h4>
               <div className="flex gap-4">
-                <a href="#" className="text-gray-300 hover:text-[#FF671F]"><MessageCircle className="w-5 h-5" /></a>
-                <a href="#" className="text-gray-300 hover:text-[#FF671F]"><Mail className="w-5 h-5" /></a>
+                <a href="#" className="text-gray-300 hover:text-white"><MessageCircle className="w-5 h-5" /></a>
+                <a href="#" className="text-gray-300 hover:text-white"><Mail className="w-5 h-5" /></a>
               </div>
             </div>
           </div>
