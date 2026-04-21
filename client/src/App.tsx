@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import UrgencyBanner from "./components/UrgencyBanner";
+import WhatsAppWidget from "./components/WhatsAppWidget";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -35,6 +36,7 @@ function App() {
           <UrgencyBanner />
           <Toaster />
           <Router />
+          <WhatsAppWidget phoneNumber="56912345678" message="Hola, me gustaría conocer más sobre los servicios de limpieza de Depto Listo" />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
